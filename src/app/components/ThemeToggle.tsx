@@ -5,7 +5,17 @@ import { Moon, Sun } from "lucide-react";
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    // Re-apply the saved or system theme after hydration. The inline script in the layout normally does this
+    // before first paint, but if React has to recover from a hydration mismatch (for example when a host injects
+    // extra nodes into <head>) the html attribute can be reset, so this makes sure it always ends up right.
+    let t: "dark" | "light" | null = null;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") t = saved;
+    } catch {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    setTheme(t);
   }, []);
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";

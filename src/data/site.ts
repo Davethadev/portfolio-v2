@@ -105,7 +105,7 @@ export const experience = [
   { role: "Founder", org: "Jarful", dates: "Nov 2026 – Present", note: "Household food inventory app with alerts, meal planning, shopping and a budget. Live and in testing." },
   { role: "Founder", org: "Crestward", dates: "Sep 2026 – Present", note: "School management and learning platform, onboarding its first school." },
   { role: "Frontend Engineer (Associate)", org: "Bloocode Technology", dates: "Jul 2025 – Present", note: "Promoted from intern. Building frontend for SaaS products, including the live Resident360 platform." },
-  { role: "Freelance Web Developer", org: "Self-employed", dates: "2024 – Jun 2025", note: "Client websites and the Vulcan Suites booking platform (Next.js, Express, MongoDB)." },
+  { role: "Freelance Web Developer", org: "Self-employed", dates: "2024 – Present", note: "Client websites, including Upbeat International School, and the Vulcan Suites booking platform (Next.js, Express, MongoDB)." },
   { role: "Frontend Developer (Contract)", org: "InspectorPro", dates: "Oct 2023 – late 2024", note: "Frontend for a property inspection platform, alongside a product manager and backend developer." },
   { role: "Frontend Developer (Industrial Training)", org: "Exolve Technologies", dates: "Jun – Sep 2023", note: "HR management system with payroll, leave and analytics dashboards." },
 ];

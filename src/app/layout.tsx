@@ -1,18 +1,6 @@
 import type { Metadata } from "next";
-// import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
-import { BalancerProvider } from "./providers/provider";
-
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
 
 const archivo = localFont({
   src: [
@@ -41,20 +29,28 @@ const archivo = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "David Umanah",
-  description: "David Umanah's Portfolio Website",
+  metadataBase: new URL("https://davethadev.netlify.app"),
+  title: "David Umanah | Frontend Engineer",
+  description:
+    "Frontend engineer in Lagos building web apps and websites in React, Next.js and TypeScript. Founder of Crestward.",
+  openGraph: {
+    title: "David Umanah | Frontend Engineer",
+    description: "Frontend engineer building web apps and websites in React, Next.js and TypeScript.",
+    type: "website",
+    url: "https://davethadev.netlify.app",
+  },
+  twitter: { card: "summary_large_image", title: "David Umanah | Frontend Engineer" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const themeScript = `try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${archivo.variable} antialiased`}>
-        <BalancerProvider>{children}</BalancerProvider>
-      </body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className={`${archivo.variable} antialiased`}>{children}</body>
     </html>
   );
 }

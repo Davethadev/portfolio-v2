@@ -1,119 +1,87 @@
 "use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
+import { site } from "@/data/site";
 
-const Navbar = () => {
-  const [isMobileNav, setIsMobileNav] = useState(false);
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
+];
 
-  const openMobileNav = () => {
-    setIsMobileNav(true);
-  };
+function MenuIcon({ open }: { open: boolean }) {
+  const t = { duration: 0.25, ease: "easeInOut" as const };
+  return (
+    <span className="relative block h-4 w-5" aria-hidden>
+      <motion.span className="absolute left-0 h-0.5 w-5 rounded bg-current" initial={false} animate={{ top: open ? 7 : 1, rotate: open ? 45 : 0 }} transition={t} />
+      <motion.span className="absolute left-0 top-[7px] h-0.5 w-5 rounded bg-current" initial={false} animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.2 : 1 }} transition={t} />
+      <motion.span className="absolute left-0 h-0.5 w-5 rounded bg-current" initial={false} animate={{ top: open ? 7 : 13, rotate: open ? -45 : 0 }} transition={t} />
+    </span>
+  );
+}
 
-  const closeMobileNav = () => {
-    setIsMobileNav(false);
-  };
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
+  const list = { show: { transition: { staggerChildren: reduce ? 0 : 0.07, delayChildren: reduce ? 0 : 0.08 } }, hidden: {} };
+  const item = { hidden: reduce ? { opacity: 0 } : { opacity: 0, x: -16 }, show: { opacity: 1, x: 0, transition: { duration: 0.3 } } };
 
   return (
-    <>
-      <div className="w-full md:w-[85%] mx-auto my-0 flex justify-between items-center pt-8 px-4 md:px-0">
-        <div id="logo" className="font-archivo font-normal text-white text-lg">
-          DUO
-        </div>
-        <button onClick={openMobileNav} className="md:hidden">
-          <Menu strokeWidth={1.5} color="white" />
-        </button>
-        {/* <div >
-          <a href="#">Articles</a>
-        </div> */}
-        <ul className="hidden md:flex items-center gap-6 desktop-nav">
-          <li className="space-y-0.5">
-            <a
-              className="font-archivo font-normal text-base text-white transition-all 500ms ease-in-out block"
-              href="#work"
-              onClick={closeMobileNav}
-            >
-              Work
-            </a>
-            <span className="h-0.25 bg-white w-0 block"></span>
-          </li>
-          {/* <li className="space-y-0.5">
-            <a
-              className="font-archivo font-normal text-base text-white transition-all 500ms ease-in-out block"
-              href="#about"
-              onClick={closeMobileNav}
-            >
-              About
-            </a>
-            <span className="h-0.25 bg-white w-0 block"></span>
-          </li> */}
-          <li className="space-y-0.5">
-            <a
-              className="font-archivo font-normal text-base text-white transition-all 500ms ease-in-out block"
-              href="#contact-me"
-              onClick={closeMobileNav}
-            >
-              Contact
-            </a>
-            <span className="h-0.25 bg-white w-0 block"></span>
-          </li>
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
+        <Link href="/" className="text-lg font-semibold tracking-tight" onClick={() => setOpen(false)}>David Umanah</Link>
+        <ul className="hidden items-center gap-7 md:flex">
+          {links.map((l) => (
+            <li key={l.href}><a href={l.href} className="text-sm text-muted transition-colors hover:text-ink">{l.label}</a></li>
+          ))}
         </ul>
-        <a
-          className="w-fit text-center font-archivo font-normal py-1.5 px-4 text-black bg-yellow-300 hover:bg-black hover:text-white text-sm rounded hidden md:block uppercase transition-all 500ms ease-in-out"
-          href="mailto: david_umanah@yahoo.com"
-        >
-          Get in touch
-        </a>
-      </div>
+        <div className="flex items-center gap-2">
+          <a href={site.cv} download className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:brightness-95 sm:block">Download CV</a>
+          <ThemeToggle />
+          <button className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+            <MenuIcon open={open} />
+          </button>
+        </div>
+      </nav>
+
       <AnimatePresence>
-        {isMobileNav && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              transition: { ease: "easeInOut", duration: 0.25, type: "spring" },
-            }}
-            exit={{ opacity: 0, y: 20 }}
-            className="md:hidden w-[90%] mx-auto pt-4 pb-16 px-0 absolute top-16 right-0 left-0 text-center z-10 bg-black h-auto rounded-sm"
-          >
-            <button
-              className="md:hidden absolute right-8"
-              onClick={closeMobileNav}
-            >
-              <X strokeWidth={1.5} color="white" />
-            </button>
-            {/* <a href="#">Articles</a> */}
-            <a
-              href="#work"
-              onClick={closeMobileNav}
-              className="font-archivo font-normal uppercase text-white mt-16 mx-auto text-center block"
-            >
-              Work
-            </a>
-            {/* <a href="" className="font-archivo font-normal uppercase text-white mt-4 mx-auto text-center block">
-            About
-          </a> */}
-            <a
-              href="#contact-me"
-              onClick={closeMobileNav}
-              className=".font-archivo font-normal transition-all 500ms ease-in-out uppercase text-white mt-4 mx-auto text-center block"
-            >
-              Contact
-            </a>
-            <Link
-              className="font-archivo font-normal w-fit mx-auto text-center py-1.5 px-4 text-black bg-yellow-300 hover:bg-black hover:text-white text-sm rounded mt-4 uppercase block transition-all 500ms ease-in-out"
-              href="mailto: david_umanah@yahoo.com"
-            >
-              Get in touch
-            </Link>
-          </motion.div>
+        {open && (
+          <>
+            <motion.div key="backdrop" className="absolute left-0 top-full h-screen w-full bg-black/50 backdrop-blur-sm md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={() => setOpen(false)} aria-hidden />
+            <motion.div key="panel" id="mobile-menu" className="absolute left-0 top-full w-full border-b border-line bg-bg px-5 pb-7 pt-2 shadow-2xl md:hidden"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }} transition={{ duration: 0.25, ease: "easeOut" }}>
+              <motion.ul variants={list} initial="hidden" animate="show">
+                {links.map((l) => (
+                  <motion.li key={l.href} variants={item} className="border-b border-line">
+                    <a href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-2xl font-semibold">{l.label}<span className="text-muted" aria-hidden>→</span></a>
+                  </motion.li>
+                ))}
+                <motion.li variants={item} className="pt-6">
+                  <a href={site.cv} download onClick={() => setOpen(false)} className="block rounded-full bg-accent px-5 py-3 text-center font-semibold text-on-accent">Download CV</a>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
-};
-
-export default Navbar;
+}

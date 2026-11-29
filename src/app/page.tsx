@@ -1,19 +1,23 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Works from "./components/Works";
-import Tools from "./components/Tools";
+import Work from "./components/Work";
+import About from "./components/About";
+import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <main className="bg-[#181f2a]">
+    <>
       <Navbar />
-      <Hero />
-      <Tools />
-      <Works />
-      <Contact />
+      <main>
+        <Hero />
+        <Work />
+        <About />
+        <Experience />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

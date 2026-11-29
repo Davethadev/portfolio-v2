@@ -1,40 +1,28 @@
-import Image from "next/image";
+import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { site } from "@/data/site";
 
-const Hero = () => {
+const icon = "grid h-11 w-11 place-items-center rounded-full border border-line text-ink hover:bg-surface-2 transition-colors";
+
+export default function Hero() {
   return (
-    <div className="w-full h-[90vh] md:w-[85%] my-0 mx-auto md:flex justify-between items-center pt-8 px-4 md:px-0">
-      <div className="md:hidden">
-        <Image
-          src={"/nicer-avatar.png"}
-          alt=""
-          width={398}
-          height={398}
-          className=""
-        />
+    <section className="mx-auto max-w-5xl px-5 pb-20 pt-20 md:pt-32">
+      <h1 className="rise rise-2 max-w-3xl text-[2.125rem] font-bold leading-[1.15] tracking-tight text-balance sm:text-5xl md:text-6xl">
+        I build web products people rely on.
+      </h1>
+      <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        I&apos;m a frontend engineer with 3+ years in React, Next.js and TypeScript. I&apos;m also the founder of Crestward, a school management platform.
+      </p>
+      <div className="rise rise-4 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex gap-3">
+          <a href="#work" className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 py-3 text-sm font-semibold text-on-accent hover:brightness-95 sm:flex-none sm:px-6 sm:text-base">View work <ArrowRight size={18} /></a>
+          <a href={site.cv} download className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line px-4 py-3 text-sm font-semibold hover:bg-surface-2 sm:flex-none sm:px-6 sm:text-base"><Download size={18} /> Download CV</a>
+        </div>
+        <div className="flex gap-2">
+          <a className={icon} href={site.github} aria-label="GitHub"><Github size={18} /></a>
+          <a className={icon} href={site.linkedin} aria-label="LinkedIn"><Linkedin size={18} /></a>
+          <a className={icon} href={`mailto:${site.email}`} aria-label="Email"><Mail size={18} /></a>
+        </div>
       </div>
-      <div className="w-full md:w-[60%] px-4 md:px-0 text-center md:text-left">
-        <h1 className="font-archivo font-semibold text-white text-2xl md:text-5xl leading-8 md:leading-14 pt-12 md:pt-0">
-          Design. Code. Deploy. Repeat.
-        </h1>
-        {/* <h3 className="font-archivo font-semibold text-white text-lg md:text-xl leading-8 md:leading-14 md:pt-0">(Frontend to backend, I&apos;ve got it covered.)</h3> */}
-        <p className="font-archivo font-normal text-[#999999] pt-1 text-sm md:text-base">
-          Full-Stack Developer proficient in building scalable web applications
-          using React, Next.js, Node.js, and Express. Experienced in integrating
-          RESTful APIs, managing databases, and implementing secure
-          authentication systems.
-        </p>
-      </div>
-      <div className="hidden md:block">
-        <Image
-          src={"/nicer-avatar.png"}
-          alt=""
-          width={398}
-          height={398}
-          className=""
-        />
-      </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

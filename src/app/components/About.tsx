@@ -8,7 +8,7 @@ export default function About() {
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">About</h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-ink">
             <p>I&apos;m a frontend engineer based in Lagos. I studied Computer Science at the University of Nigeria, Nsukka, and have been building web apps since 2022: contract and freelance work first, then Bloocode Technology, where I joined as an intern and was promoted to Associate.</p>
-            <p>I care about giving people <strong>a great experience</strong> from start to finish, and that includes how a product looks and feels. I pay close attention to the smallest details: the colours, the spacing, the way pages transition and menus open. I also work closely with backend engineers so the whole product holds together.</p>
+            <p>I care about giving people <strong>a great experience</strong> from start to finish, and that includes how a product looks and feels. I pay close attention to the smallest details: the colours, the spacing, the way pages transition and menus open.</p>
             <p>I&apos;m also the founder of Crestward, a school management platform I designed and am preparing for its first school, and Jarful, a household food inventory app. I&apos;m looking for a <strong>mid-level frontend role</strong> (or frontend-leaning full-stack) on a product team, remote or in Lagos. SaaS and fintech especially.</p>
           </div>
         </div>

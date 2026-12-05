@@ -12,6 +12,7 @@
   --on-accent: #14181f;
   --link: #ffd60a;
   --focus: #ffd60a;
+  --glow-b: #5470f0;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -23,6 +24,7 @@
   --muted: #566073;
   --link: #0b5cad;
   --focus: #0b5cad;
+  --glow-b: #0b5cad;
 }
 
 @theme inline {
@@ -45,7 +47,20 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .6s ease-out both; }
 .rise-2 { animation-delay: .1s; } .rise-3 { animation-delay: .2s; } .rise-4 { animation-delay: .3s; }
+
+/* Hero title: each word slides up out of a mask. Pure CSS so it starts at first paint, with no wait for JavaScript. */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.word > span { display: inline-block; animation: word-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+@keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+
+/* Hero background: two soft colour glows that drift slowly. Gradients only, no blur filter, so they stay cheap. */
+.glow { position: absolute; border-radius: 9999px; will-change: transform; }
+.glow-a { width: 34rem; height: 34rem; left: -8rem; top: -12rem; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%); animation: drift-a 22s ease-in-out infinite alternate; }
+.glow-b { width: 28rem; height: 28rem; right: -6rem; top: 0; background: radial-gradient(circle, color-mix(in srgb, var(--glow-b) 18%, transparent), transparent 65%); animation: drift-b 26s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate3d(6rem, 3rem, 0) scale(1.15); } }
+@keyframes drift-b { to { transform: translate3d(-5rem, 4rem, 0) scale(1.1); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise { animation: none; }
+  .rise, .word > span, .glow { animation: none; }
 }

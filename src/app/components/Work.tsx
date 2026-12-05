@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/site";
+import Reveal, { EASE } from "./Reveal";
 
 function Visual({ p }: { p: Project }) {
   if (p.image) {
-    return <Image src={p.image} alt={`${p.title} screenshot`} width={1440} height={720} className={`aspect-[2/1] w-full object-cover object-top`} />;
+    return <Image src={p.image} alt={`${p.title} screenshot`} width={1440} height={720} className="aspect-[2/1] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />;
   }
   return (
     <div className="grid aspect-[2/1] w-full place-items-center bg-surface-2" aria-hidden>
@@ -17,11 +18,22 @@ function Visual({ p }: { p: Project }) {
   );
 }
 
+function Arrow() {
+  return <ArrowUpRight size={16} className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none" />;
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
 function Card({ p, wide }: { p: Project; wide?: boolean }) {
-  const linkCls = "inline-flex items-center gap-1 text-link underline underline-offset-4";
+  const reduce = useReducedMotion();
+  const linkCls = "group/link inline-flex items-center gap-1 text-link underline underline-offset-4";
   return (
-    <article className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${wide ? "md:col-span-2 md:flex-row" : ""}`}>
-      <div className={wide ? "md:flex md:w-1/2 md:items-center md:bg-surface-2" : ""}><Visual p={p} /></div>
+    <motion.article data-reveal variants={cardVariants} whileHover={reduce ? undefined : { y: -4 }}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-muted/50 hover:shadow-xl hover:shadow-black/10 ${wide ? "md:col-span-2 md:flex-row" : ""}`}>
+      <div className={`overflow-hidden ${wide ? "md:flex md:w-1/2 md:items-center md:bg-surface-2" : ""}`}><Visual p={p} /></div>
       <div className={`flex flex-1 flex-col p-6 ${wide ? "md:w-1/2 md:justify-center md:p-8" : ""}`}>
         <p className="text-sm text-muted">{p.status}</p>
         <h4 className="mt-1 text-xl font-semibold">{p.title}</h4>
@@ -31,15 +43,21 @@ function Card({ p, wide }: { p: Project; wide?: boolean }) {
           {p.stack.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{s}</li>)}
         </ul>
         <div className="mt-6 flex flex-wrap gap-5 pt-1 text-sm font-semibold">
-          {p.caseStudy && <Link href={`/work/${p.slug}`} className={linkCls}>View details <ArrowUpRight size={16} /></Link>}
-          {p.demo && <a href={p.demo} className={linkCls}>Try the demo <ArrowUpRight size={16} /></a>}
-          {p.live && <a href={p.live} className={linkCls}>Visit site <ArrowUpRight size={16} /></a>}
+          {p.caseStudy && <Link href={`/work/${p.slug}`} className={linkCls}>View details <Arrow /></Link>}
+          {p.demo && <a href={p.demo} className={linkCls}>Try the demo <Arrow /></a>}
+          {p.live && <a href={p.live} className={linkCls}>Visit site <Arrow /></a>}
           {!p.live && !p.caseStudy && <span className="font-normal text-muted">Not yet launched</span>}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
+
+const panelVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
+};
 
 type Tab = "all" | Project["type"];
 const tabs: { id: Tab; label: string }[] = [
@@ -62,10 +80,13 @@ export default function Work() {
 
   return (
     <section id="work" className="mx-auto max-w-5xl px-5 py-16">
+      <Reveal>
       <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Selected work</h2>
       <p className="mt-3 max-w-2xl text-muted">Products and sites I&apos;ve built or owned the frontend for. More on my <a className="text-link underline underline-offset-4" href="https://github.com/Davethadev">GitHub</a>.</p>
+      </Reveal>
 
-      <div role="tablist" aria-label="Filter work" className="mt-8 inline-flex rounded-full border border-line bg-surface p-1">
+      <Reveal delay={0.1} className="mt-8 w-fit">
+      <div role="tablist" aria-label="Filter work" className="inline-flex rounded-full border border-line bg-surface p-1">
         {tabs.map((t, i) => (
           <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={tab === t.id} aria-controls="work-panel" tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)} onKeyDown={(e) => onKey(e, i)}
@@ -75,10 +96,11 @@ export default function Work() {
           </button>
         ))}
       </div>
+      </Reveal>
 
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait">
         <motion.div key={tab} id="work-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6 grid gap-6 md:grid-cols-2"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: "easeOut" }}>
+          variants={panelVariants} initial="hidden" whileInView="show" exit="exit" viewport={{ once: true, amount: 0.1 }}>
           {items.map((p, i) => <Card key={p.slug} p={p} wide={items.length % 2 === 1 && i === 0} />)}
         </motion.div>
       </AnimatePresence>

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import Contact from "../../components/Contact";
 import Footer from "../../components/Footer";
+import Reveal from "../../components/Reveal";
 import { caseStudies } from "@/data/caseStudies";
 
 export function generateStaticParams() {
@@ -29,10 +30,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Navbar />
       <main className="mx-auto max-w-3xl px-5 pb-8 pt-12">
         <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft size={16} /> Back to work</Link>
-        <h1 className="mt-6 text-4xl font-bold tracking-tight md:text-5xl">{c.title}</h1>
-        <p className="mt-4 text-xl leading-relaxed text-muted">{c.tagline}</p>
+        <h1 className="rise mt-6 text-4xl font-bold tracking-tight md:text-5xl">{c.title}</h1>
+        <p className="rise rise-2 mt-4 text-xl leading-relaxed text-muted">{c.tagline}</p>
 
-        <dl className="mt-8 grid grid-cols-2 gap-5 border-y border-line py-6 text-sm md:grid-cols-4">
+        <dl className="rise rise-3 mt-8 grid grid-cols-2 gap-5 border-y border-line py-6 text-sm md:grid-cols-4">
           <div><dt className="text-muted">Role</dt><dd className="mt-1 font-semibold">{c.role}</dd></div>
           <div><dt className="text-muted">Period</dt><dd className="mt-1 font-semibold">{c.period}</dd></div>
           <div><dt className="text-muted">Status</dt><dd className="mt-1 font-semibold">{c.status}</dd></div>
@@ -50,7 +51,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <Image src={c.image} alt={c.imageAlt} width={1440} height={720} className="mt-10 w-full rounded-2xl border border-line" priority />
 
         {c.sections.map((s) => (
-          <section key={s.heading} className="mt-12">
+          <Reveal as="section" key={s.heading} className="mt-12">
             <h2 className="text-2xl font-bold tracking-tight">{s.heading}</h2>
             {s.paragraphs?.map((p) => <p key={p} className="mt-4 text-lg leading-relaxed text-muted">{p}</p>)}
             {s.gallery && (
@@ -68,15 +69,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {s.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>
             )}
-          </section>
+          </Reveal>
         ))}
 
-        <section className="mt-12">
+        <Reveal as="section" className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight">Stack</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {c.stack.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1 text-sm text-muted">{s}</li>)}
           </ul>
-        </section>
+        </Reveal>
       </main>
       <Contact />
       <Footer />
